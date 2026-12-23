@@ -1,0 +1,49 @@
+component MOC3021
+% MOC3021 Optocoupler Phototriac Output
+% Optoacoplador de salida fototriac sin cruce por cero.
+
+nodes
+    p1 = foundation.electrical.electrical; % 1:left
+    p2 = foundation.electrical.electrical; % 2:left
+    p6 = foundation.electrical.electrical; % 6:right
+    p4 = foundation.electrical.electrical; % 4:right
+end
+
+parameters
+    I_trig = { 8, 'mA' };       % Trigger Current (I_FT)
+    V_f    = { 1.2, 'V' };       % LED Forward Voltage
+    R_on   = { 1, 'Ohm' };       % Triac ON Resistance
+    R_off  = { 100, 'MOhm' };   % Triac OFF Resistance
+end
+
+variables
+    i_led = { 0, 'A' };
+    v_led = { 0, 'V' };
+    i_triac = { 0, 'A' };
+    v_triac = { 0, 'V' };
+end
+
+branches
+    i_led   : p1.i -> p2.i;
+    i_triac : p6.i -> p4.i;
+end
+
+equations
+    v_led == p1.v - p2.v;
+    v_triac == p6.v - p4.v;
+
+    % Rama de entrada (LED)
+    let
+        i_diode = if v_led > V_f, (v_led - V_f) / { 5, 'Ohm' } else v_led / { 100, 'MOhm' } end;
+    in
+        i_led == i_diode;
+    end
+
+    % Rama de salida (Fototriac)
+    let
+        r_eff = if i_led >= I_trig, R_on else R_off end;
+    in
+        v_triac == i_triac * r_eff;
+    end
+end
+end

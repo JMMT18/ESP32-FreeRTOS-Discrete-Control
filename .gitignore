@@ -1,0 +1,15 @@
+build/
+cmake-build-debug/
+managed_components/
+sdkconfig
+sdkconfig.old
+.venv/
+__pycache__/
+*.pyc
+.idea/
+slprj/
+*.slxc
+*.asv
+*.mat
+.DS_Store
+Thumbs.db

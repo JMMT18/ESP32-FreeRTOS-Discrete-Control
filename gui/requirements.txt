@@ -1,0 +1,3 @@
+flet>=1.0.0
+flet-charts>=1.0.0
+pyserial>=3.5
